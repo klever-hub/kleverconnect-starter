@@ -78,134 +78,42 @@ export const Step5Deploy = () => (
         >
           [Advanced]
         </span>
-        Production Deployment with Docker
-        <InfoTooltip content="Docker packages your app and all its dependencies into a 'container' - like a shipping container for software. This ensures your app runs the same way everywhere: on your computer, your colleague's computer, and in the cloud. It's the professional way to deploy applications." />
+        Deploy to Cloudflare Workers
+        <InfoTooltip content="Cloudflare Workers serves your built files from Cloudflare's global network, close to your users. This starter already includes a wrangler.jsonc config, so there is no server to manage: your dist folder is uploaded and served as static assets with automatic HTTPS." />
       </h3>
-      <p>For production environments, Docker provides consistency and scalability.</p>
+      <p>This starter ships with Cloudflare Workers config, so you can deploy right away.</p>
 
       <div className="warning-box">
-        <strong>📋 Prerequisites:</strong> Install Docker Desktop from{' '}
-        <a
-          href="https://www.docker.com/products/docker-desktop"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          docker.com
-        </a>
+        <strong>📋 Prerequisites:</strong> A free{' '}
+        <a href="https://dash.cloudflare.com/sign-up" target="_blank" rel="noopener noreferrer">
+          Cloudflare account
+        </a>{' '}
+        and Node.js 22 or newer
       </div>
 
-      <h4>Build Docker Image:</h4>
-      <CodeBlock
-        code={`docker build -f docker/Dockerfile -t kleverconnect-app .`}
-        language="bash"
-      />
+      <h4>Log in to Cloudflare:</h4>
+      <CodeBlock code={`npx wrangler login`} language="bash" />
 
-      <h4>Run Locally:</h4>
-      <CodeBlock code={`docker run -p 80:80 kleverconnect-app`} language="bash" />
+      <h4>Preview with the Workers runtime:</h4>
+      <CodeBlock code={`pnpm preview:worker`} language="bash" />
+
+      <h4>Deploy:</h4>
+      <CodeBlock code={`pnpm deploy`} language="bash" />
       <p>
-        Your app will be available at{' '}
-        <a href="http://localhost" target="_blank" rel="noopener noreferrer">
-          http://localhost
-        </a>
+        Wrangler prints your live <code>*.workers.dev</code> URL when the deploy finishes.
       </p>
 
-      <h4>Deploy to Cloud Providers:</h4>
-      <div className="cloud-deploy-options">
-        <div
-          className="deploy-option google-cloud"
-          role="button"
-          tabIndex={0}
-          aria-label="Deploy to Google Cloud Run"
-        >
-          <div className="deploy-header">
-            <span className="cloud-icon" aria-hidden="true">
-              ☁️
-            </span>
-            <h5>Google Cloud Run</h5>
-          </div>
-          <CodeBlock
-            code={`# Build and push to Google Container Registry
-docker tag kleverconnect-app gcr.io/PROJECT_ID/kleverconnect-app
-docker push gcr.io/PROJECT_ID/kleverconnect-app
-
-# Deploy to Cloud Run
-gcloud run deploy kleverconnect-app \\
-  --image gcr.io/PROJECT_ID/kleverconnect-app \\
-  --platform managed \\
-  --region us-central1 \\
-  --allow-unauthenticated`}
-            language="bash"
-          />
-        </div>
-
-        <div
-          className="deploy-option aws"
-          role="button"
-          tabIndex={0}
-          aria-label="Deploy to AWS ECS or App Runner"
-        >
-          <div className="deploy-header">
-            <span className="cloud-icon" aria-hidden="true">
-              🟠
-            </span>
-            <h5>AWS ECS / App Runner</h5>
-          </div>
-          <CodeBlock
-            code={`# Login to ECR
-aws ecr get-login-password --region us-east-1 | \\
-  docker login --username AWS --password-stdin \\
-  123456789.dkr.ecr.us-east-1.amazonaws.com
-
-# Tag and push to ECR
-docker tag kleverconnect-app:latest \\
-  123456789.dkr.ecr.us-east-1.amazonaws.com/kleverconnect-app:latest
-docker push 123456789.dkr.ecr.us-east-1.amazonaws.com/kleverconnect-app:latest
-
-# Deploy with App Runner (easier) or ECS (more control)`}
-            language="bash"
-          />
-        </div>
-
-        <div
-          className="deploy-option azure"
-          role="button"
-          tabIndex={0}
-          aria-label="Deploy to Azure Container Instances"
-        >
-          <div className="deploy-header">
-            <span className="cloud-icon" aria-hidden="true">
-              🔷
-            </span>
-            <h5>Azure Container Instances</h5>
-          </div>
-          <CodeBlock
-            code={`# Login to Azure Container Registry
-az acr login --name myregistry
-
-# Tag and push to ACR
-docker tag kleverconnect-app \\
-  myregistry.azurecr.io/kleverconnect-app:latest
-docker push myregistry.azurecr.io/kleverconnect-app:latest
-
-# Create container instance
-az container create \\
-  --resource-group myResourceGroup \\
-  --name kleverconnect-app \\
-  --image myregistry.azurecr.io/kleverconnect-app:latest \\
-  --dns-name-label myapp \\
-  --ports 80`}
-            language="bash"
-          />
-        </div>
-      </div>
-
       <div className="info-box">
-        <strong>🐳 Docker Benefits:</strong>
+        <strong>☁️ What you get:</strong>
         <ul>
-          <li>Consistent environment across development and production</li>
-          <li>Easy scaling with orchestration tools (Kubernetes, Swarm)</li>
-          <li>Built-in Nginx server with optimized configuration</li>
-          <li>Security headers and caching already configured</li>
+          <li>Global CDN with automatic HTTPS and compression</li>
+          <li>Client-side routing works out of the box (SPA fallback)</li>
+          <li>
+            Security and caching headers configured in <code>public/_headers</code>
+          </li>
+          <li>
+            Automatic deploys on every push when you connect your repo in the Cloudflare dashboard
+          </li>
         </ul>
       </div>
     </div>

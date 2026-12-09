@@ -76,7 +76,6 @@ export const InfoTooltip = ({ content, position = 'bottom' }: InfoTooltipProps) 
       }
 
       // This setState is intentional for DOM measurement-based positioning
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setActualPosition(newPosition);
     }
   }, [isVisible, position, isMobile]);

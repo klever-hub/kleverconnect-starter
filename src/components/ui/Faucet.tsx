@@ -231,6 +231,8 @@ export const Faucet = () => {
   // Check status when modal opens
   useEffect(() => {
     if (isOpen && address) {
+      // Fetching status on open is intentional; it sets loading state synchronously
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       checkFaucetStatus();
     }
   }, [isOpen, address]); // eslint-disable-line react-hooks/exhaustive-deps

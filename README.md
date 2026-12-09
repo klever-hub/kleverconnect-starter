@@ -64,7 +64,7 @@ This starter kit empowers developers to rapidly build frontend-only Web3 applica
 
 ### Prerequisites
 
-- Node.js (v18+)
+- Node.js (v22+)
 - pnpm (`npm install -g pnpm`)
 - [Klever Extension](https://klever.io/en/wallet) installed in your browser
 
@@ -106,9 +106,10 @@ pnpm format         # Auto-format code
 
 This project uses GitHub Actions for continuous integration:
 - **Automated checks** on every push and PR
-- **Node.js matrix testing** (18.x, 20.x)
+- **Node.js 22** for CI and builds
 - **Code quality checks**: TypeScript, ESLint, Prettier
 - **Build verification** to ensure production builds work
+- **Automatic deploys** via Cloudflare Workers Builds (see [Deployment](#️-deployment-cloudflare-workers))
 
 The workflow runs automatically when you:
 - Push to `main` or `develop` branches
@@ -228,32 +229,39 @@ pnpm check          # Run all checks (typecheck + lint + format:check)
 pnpm check:fix      # Run all checks and fix issues
 ```
 
-## 🐳 Docker Deployment
+## ☁️ Deployment (Cloudflare Workers)
 
-Build and run the application using Docker:
+The app is a static SPA served by [Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/) — no server code. Configuration lives in `wrangler.jsonc`; response headers live in `public/_headers`.
 
 ```bash
-# Quick start with the build script
-./docker-build.sh
-
-# Or use Docker commands directly
-docker build -f docker/Dockerfile -t kleverconnect-starter .
-docker run -d -p 3000:80 --name kleverconnect-app kleverconnect-starter
-
-# Or use Docker Compose
-docker-compose up -d
+pnpm preview:worker   # Build and serve locally with the Workers runtime
+pnpm deploy           # Build and deploy to https://starter.kleverhub.io
 ```
 
-The application will be available at http://localhost:3000
+Local deploys need `npx wrangler login` first (Node 22+).
 
-### Docker Features:
-- **Multi-stage build** for optimized image size (~50MB)
-- **Nginx** web server for production-ready serving
-- **Gzip compression** for better performance
-- **Security headers** configured
-- **Client-side routing** support
-- **Health checks** included
-- **Cache optimization** for static assets
+### Continuous deployment
+
+The repository is connected to Cloudflare with [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/), so no GitHub secrets or deploy workflow are needed:
+
+- Push to `main` → builds and deploys to https://starter.kleverhub.io
+- Push to any other branch → uploads a preview version with its own URL (production is untouched)
+
+Build settings (Cloudflare dashboard → Worker → Settings → Build):
+
+| Setting | Value |
+| --- | --- |
+| Build command | `pnpm build` |
+| Deploy command | `npx wrangler deploy` |
+| Non-production branch deploy command | `npx wrangler versions upload` |
+
+Node.js comes from `.nvmrc` and pnpm from the `packageManager` field in `package.json`.
+
+### What you get
+- **Client-side routing**: unknown paths fall back to `index.html`
+- **Security headers**: set in `public/_headers`
+- **Long-term caching** for hashed files in `/assets/*`; HTML is always revalidated
+- **Compression and global CDN** handled by Cloudflare
 
 ## 💻 Usage Examples
 
@@ -385,7 +393,7 @@ A pre-built UI component that:
 - ✅ Interactive step-by-step tutorial
 - ✅ Code examples with syntax highlighting
 - ✅ Developer tips and tooltips
-- ✅ Deployment guides (Docker, Cloud providers)
+- ✅ Deployment guides (Vercel, Netlify, Cloudflare Workers)
 
 ### TypeScript Configuration
 
