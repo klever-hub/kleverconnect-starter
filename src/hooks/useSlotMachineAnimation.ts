@@ -25,6 +25,8 @@ export const useSlotMachineAnimation = (
     }
 
     if (targetValue === null) {
+      // Reset the displayed value when the target is cleared
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setDisplayValue(null);
       previousValueRef.current = null;
       return;

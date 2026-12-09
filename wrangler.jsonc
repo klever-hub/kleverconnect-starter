@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Static SPA served by Workers Static Assets: no Worker script needed.
+  "name": "kleverconnect-starter",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Unknown paths fall back to index.html so client-side routes work.
+    "not_found_handling": "single-page-application"
+  },
+  "observability": {
+    "enabled": true
+  },
+  "routes": [{ "pattern": "starter.kleverhub.io", "custom_domain": true }]
+}

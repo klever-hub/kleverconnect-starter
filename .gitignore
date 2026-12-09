@@ -28,3 +28,10 @@ dist-ssr
 pnpm-workspace.yaml
 package.json.backup
 .npmrc
+link-local.sh
+unlink-local.sh
+LOCAL_DEVELOPMENT.md
+
+# Cloudflare
+.wrangler
+.dev.vars*
